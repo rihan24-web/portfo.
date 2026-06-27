@@ -1,0 +1,451 @@
+@import url('https://fonts.cdnfonts.com/css/public-pixel');
+
+html {
+    scroll-behavior: smooth; /* Enables smooth scrolling when clicking the button */
+}
+
+body{
+
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #000000 0%, #060b19 50%, #07286b 100%);
+    color: #ffffff;
+    position: relative; /* Allows absolute positioning for child elements */
+    font-family:'Asimilates',sans-serif; /* Clean base font from Google */
+}
+
+/* 3-Dot Menu Icon Styles */
+.menu-icon {
+    position: fixed; /* Changed to fixed to keep it on screen */
+    top: 30px;
+    right: 3%; /* Keeps it aligned nicely on the right side */
+    width: 55px;
+    height: 45px;
+    background-color: #ffffff; /* Matching the blue from your text */
+    border-radius: 25px; /* Changed to pill shape for smooth expansion */
+    display: flex;
+    justify-content: flex-end; /* Keeps the dots on the right */
+    align-items: center;
+    z-index: 100; /* Ensures it is clickable and stays on top of the glassmorphism */
+    cursor: pointer;
+    transition: width 0.4s ease; /* Expands smoothly */
+    overflow: hidden; /* Hides the text until expanded */
+}
+
+.menu-icon:hover {
+    width: 400px; /* Expands to fit the links */
+}
+
+.dots {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 55px;
+    height: 45px;
+    flex-shrink: 0; /* Prevents dots container from squeezing */
+}
+
+.dots span {
+    width: 6px;
+    height: 6px;
+    background-color:rgb(23, 86, 137); /* White dots */
+    border-radius: 50%;
+}
+
+.menu-links {
+    display: flex;
+    gap: 20px;
+    opacity: 0;
+    white-space: nowrap; /* Prevents text from wrapping to the next line */
+    transition: opacity 0.3s ease;
+    padding-right: 15px; /* Space between links and dots */
+}
+
+.menu-icon:hover .menu-links {
+    opacity: 1;
+    transition-delay: 0.15s; /* Delays text appearance for a smooth effect */
+}
+
+.menu-links a {
+    color: #0d3b78; /* Darker blue for better contrast */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.menu-links a:hover {
+    color: #1fc7ff; /* Matching your theme's light blue on hover */
+}
+
+.intro-text {
+    position: absolute;
+    left: 3%; /* Keeps it on the right side with a little breathing room */
+    top: 30%;
+    transform: translateY(-50%); /* Perfectly centers it vertically */
+    font-size: 3.7rem; /* Makes the text nice and big */
+    font-weight: 300; /* Lighter font weight for an aesthetic look */
+    color: #1fc7ff;
+}
+
+.name {
+    color: #ffffff; /* A vibrant deep sky blue to pop against the dark background */
+    font-family: 'Public Pixel', sans-serif;
+    text-shadow: 0 0 15px rgba(31, 199, 255, 0.5); /* Reset to original blue glow */
+}
+ 
+.pic{
+  position: absolute;
+  bottom: 0; /* Positions the image container at the bottom edge of its parent */
+  left:50%;
+  transform: translateX(-50%); /* Centers the image container horizontally */
+  /* The 'border: #000000;' property was invalid and has been removed.
+     If you intended a border, it should be specified with thickness and style, e.g., 'border: 1px solid #000000;'. */
+}
+
+ .pic img {
+    height: 97vh; /* Increases the image size to 60% of the viewport height */
+    width: auto; /* Ensures the image maintains its aspect ratio */
+    display: block; /* Removes any extra space below the image, useful for block-level elements */
+} 
+.mpic{
+  position: absolute;
+  bottom: -30%; /* Positions the image container at the bottom edge of its parent */
+  left:51%;
+  transform: translateX(-50%); /* Centers the image container horizontally */
+ 
+}
+ .mpic img {
+    height: 140vh; /* Increases the image size to 60% of the viewport height */
+    width: auto; /* Ensures the image maintains its aspect ratio */
+    display: block; /* Removes any extra space below the image, useful for block-level elements */
+} 
+button{
+    position: absolute;
+    left: -450px;
+    top: 600px;
+    font-family: 'Asimilates',sans-serif;
+    font-size: 24px; /* Larger size */
+    padding: 20px 40px; /* Increased padding */
+    letter-spacing: 2px;
+    border-radius: 50px; /* Stylish pill shape */
+    border: none;
+    color: rgb(255, 255, 255);
+    transition: 0.4s ease all;
+    z-index: 1;
+    background-color: rgb(12, 55, 117);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    overflow: hidden; /* Keeps the circle inside the button */
+}
+button::before{
+    content: '';
+    z-index: -1;
+    position: absolute;
+    left: 1px; /* Circle starts on the left side */
+    top: 50%;
+    transform: translateY(-50%) scale(1);
+    width: 40px; /* Initial circle size */
+    height: 60px;
+    border-radius: 50%;
+    background-color: #1fc7ff; /* The expanding blue colour */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+button:hover, button:focus{
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(31, 199, 255, 0.5); /* Glow effect */
+}
+button:hover::before, button:focus::before{
+    transform: translateY(-50%) scale(40); /* Expands to cover the whole button */
+}
+button:active{
+    transform: scale(0.9);
+}
+
+/* --- New Section Styling --- */
+.page-section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden; /* Prevents content from spilling out */
+    padding: 100px 5%;
+    box-sizing: border-box;
+}
+
+/* Specific styling for content sections */
+.content-section {
+    opacity: 0; /* Start hidden for animation */
+    transform: translateY(40px); /* Start slightly lower for animation */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; /* Use transition for animation */
+}
+.content-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-family: 'Public Pixel', sans-serif;
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 50px;
+    text-shadow: 0 0 15px rgba(31, 199, 255, 0.5);
+}
+
+/* Service Section */
+.service-content {
+    max-width: 800px;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #c0dcfc;
+}
+
+.service-subtitle {
+    font-size: 1.8rem;
+    color: #1fc7ff;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* Skills Section */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(31, 199, 255, 0.2);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(31, 199, 255, 0.3);
+}
+
+.skill-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* --- JavaScript will add the 'visible' class to trigger this --- */
+/* We need a small script to detect when sections are scrolled into view */
+
+/* Ensure the first section doesn't have the content-section animation styles */
+#home.content-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+/* Add a z-index to the main content of the home page to ensure it's visible */
+.intro-text, .pic, .mpic {
+    z-index: 10;
+    transition: opacity 0.3s ease-out; /* Add transition for smooth fade-out */
+}
+
+/* --- Projects Section Styling --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(31, 199, 255, 0.2);
+    border-radius: 15px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(31, 199, 255, 0.3);
+}
+
+.project-content h3 {
+    font-size: 1.5rem;
+    color: #1fc7ff;
+    margin-bottom: 15px;
+}
+
+.project-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #c0dcfc;
+    margin-bottom: 25px;
+}
+
+.project-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: #1fc7ff;
+}
+
+/* Make sure the contact section text is visible */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.contact-link {
+    color: #c0dcfc;
+    font-size: 1.2rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #1fc7ff;
+}
+
+/* --- Single Background Triangle for Hero Section --- */
+.hero-background-triangle {
+    position: absolute;
+    bottom: -10vh; /* Position it lower on the page */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1; /* Sits behind images but above page background */
+    width: 0;
+    height: 0;
+    /* Create triangles using borders */
+    border-left: 40vw solid transparent;
+    border-right: 40vw solid transparent;
+    border-bottom: 70vh solid rgba(31, 199, 255, 0.1);
+    filter: drop-shadow(0 0 30px rgba(31, 199, 255, 0.4)); /* Aesthetic glow */
+}
+
+/* --- Animated Triangle Background --- */
+.background-triangles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Places it behind all content, but above the body background */
+    overflow: hidden;
+}
+
+.background-triangles span {
+    position: absolute;
+    width: 0;
+    height: 0;
+    /* Create triangles using borders */
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 40px solid rgba(31, 199, 255, 0.1); /* Light blue, semi-transparent */
+    animation: floatUp 25s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(31, 199, 255, 0.5)); /* This adds the glow effect */
+    bottom: -150px; /* Start below the screen */
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Create variations in size, position, and animation for a random look */
+.background-triangles span:nth-child(1) {
+    left: 25%;
+    border-left-width: 40px;
+    border-right-width: 40px;
+    border-bottom-width: 80px;
+    animation-delay: 0s;
+}
+.background-triangles span:nth-child(2) {
+    left: 10%;
+    animation-delay: 2s;
+    animation-duration: 17s;
+    border-bottom-color: rgba(7, 40, 107, 0.2);
+}
+.background-triangles span:nth-child(3) {
+    left: 70%;
+    animation-delay: 4s;
+    border-left-width: 15px;
+    border-right-width: 15px;
+    border-bottom-width: 30px;
+}
+.background-triangles span:nth-child(4) {
+    left: 40%;
+    animation-duration: 22s;
+    border-bottom-color: rgba(7, 40, 107, 0.25);
+}
+.background-triangles span:nth-child(5) {
+    left: 65%;
+    animation-delay: 3s;
+}
+.background-triangles span:nth-child(6) {
+    left: 85%;
+    animation-delay: 1s;
+    animation-duration: 18s;
+}
+.background-triangles span:nth-child(7) {
+    left: 5%;
+    animation-delay: 7s;
+    animation-duration: 28s;
+}
+.background-triangles span:nth-child(8) {
+    left: 90%;
+    animation-delay: 5s;
+    animation-duration: 20s;
+}
+.background-triangles span:nth-child(9) {
+    left: 50%;
+    animation-delay: 8s;
+}
+.background-triangles span:nth-child(10) {
+    left: 20%;
+    animation-delay: 10s;
+    animation-duration: 25s;
+}
+.background-triangles span:nth-child(11) {
+    left: 80%;
+    animation-delay: 12s;
+}
+.background-triangles span:nth-child(12) {
+    left: 33%;
+    animation-delay: 14s;
+    animation-duration: 15s;
+}
